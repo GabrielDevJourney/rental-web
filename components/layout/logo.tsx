@@ -1,0 +1,27 @@
+import { cn } from "@/lib/utils";
+
+interface LogoProps {
+  size?: "sm" | "md";
+  className?: string;
+}
+
+export function Logo({ size = "md", className }: LogoProps) {
+  return (
+    <span className={cn("inline-flex items-center gap-2.5", className)}>
+      <span
+        className={cn(
+          "flex-none rotate-45 border-[1.5px] border-current rounded-sm",
+          size === "sm" ? "size-3.5" : "size-4",
+        )}
+      />
+      <span
+        className={cn(
+          "font-serif leading-none tracking-[-0.01em]",
+          size === "sm" ? "text-[15px]" : "text-[19px]",
+        )}
+      >
+        Driveline
+      </span>
+    </span>
+  );
+}
