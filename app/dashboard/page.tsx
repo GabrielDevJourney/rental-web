@@ -2,9 +2,8 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { Wallet, Car, Shield, Calendar, Settings } from "lucide-react";
+import { Wallet, Car, Calendar, Settings } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
-import { DashShell } from "@/components/layout/dash-shell";
 import { TransactionRow } from "@/components/layout/transaction-row";
 import { useApp } from "@/lib/context";
 import { carById } from "@/lib/data";
@@ -29,11 +28,11 @@ function QuickAction({
         "hover:border-foreground/20 hover:shadow-sm transition-all duration-150 text-left",
       )}
     >
-      <div className="size-9 rounded-lg border border-border bg-muted flex items-center justify-center">
+      <div className="size-9 rounded-lg border border-border flex items-center justify-center">
         <Icon className="size-4" strokeWidth={1.5} />
       </div>
       <div>
-        <p className="text-sm font-semibold text-foreground">{title}</p>
+        <p className="text-sm font-medium text-foreground">{title}</p>
         <p className="text-xs text-muted-foreground mt-0.5">{sub}</p>
       </div>
     </Link>
@@ -53,13 +52,13 @@ export default function DashboardPage() {
   const completed = rentals.filter((r) => r.status === "COMPLETED").length;
 
   return (
-    <DashShell>
+    <>
       {/* Welcome */}
       <div className="mb-7">
-        <p className="text-xs font-semibold tracking-[0.08em] uppercase text-muted-foreground">
+        <p className="text-xs font-medium tracking-[0.08em] uppercase text-muted-foreground">
           Welcome back
         </p>
-        <h1 className="text-display-lg font-semibold leading-tight mt-1">{user.first}.</h1>
+        <h1 className="text-5xl font-medium leading-tight mt-1">{user.first}.</h1>
       </div>
 
       {/* Active rental */}
@@ -82,29 +81,29 @@ export default function DashboardPage() {
           </div>
           <div className="flex-1 min-w-45">
             <div className="flex items-center gap-2 mb-1.5">
-              <span className="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 h-6 rounded-full bg-green-500/20 text-green-300">
+              <span className="inline-flex items-center gap-1.5 text-xs font-medium px-2.5 h-6 rounded-full bg-green-500/20 text-green-300">
                 <span className="size-1.5 rounded-full bg-green-400" />
                 Active
               </span>
-              <span className="text-xs font-mono text-primary-foreground/50">{active.loc}</span>
+              <span className="text-xs text-primary-foreground/50">{active.loc}</span>
             </div>
-            <h3 className="text-lg font-semibold text-primary-foreground">
+            <h3 className="text-lg font-medium text-primary-foreground">
               {activeCar.brand} {activeCar.model}
             </h3>
-            <p className="text-sm font-mono text-primary-foreground/55 mt-1">
+            <p className="text-sm text-primary-foreground/55 mt-1">
               {active.start} – {active.end} · {active.days} days
             </p>
           </div>
           <div className="text-right">
-            <div className="font-mono text-[44px] text-primary-foreground leading-none font-semibold tabular-nums">
+            <div className="text-[44px] text-primary-foreground leading-none font-medium tabular-nums">
               {daysLeft}
             </div>
-            <div className="text-xs font-semibold tracking-[0.08em] uppercase text-primary-foreground/50 mt-0.5">
+            <div className="text-xs font-medium tracking-[0.08em] uppercase text-primary-foreground/50 mt-0.5">
               Days remaining
             </div>
             <button
               onClick={() => cancelRental(active.id, active.eur)}
-              className="text-xs text-primary-foreground/70 hover:text-primary-foreground transition-colors mt-3 block ml-auto"
+              className="text-xs text-primary-foreground/70 hover:text-primary-foreground transition-colors mt-3 block ml-auto border border-primary-foreground/30 rounded-md px-2.5 py-1"
             >
               Cancel rental
             </button>
@@ -113,7 +112,7 @@ export default function DashboardPage() {
       ) : (
         <div className="rounded-xl border border-border bg-background p-5 mb-6 flex items-center justify-between gap-4">
           <div>
-            <p className="text-sm font-semibold">No active rental</p>
+            <p className="text-sm font-medium">No active rental</p>
             <p className="text-xs text-muted-foreground mt-0.5">Your next drive is one tap away.</p>
           </div>
           <Link href="/fleet" className={cn(buttonVariants({ size: "sm" }))}>
@@ -122,76 +121,45 @@ export default function DashboardPage() {
         </div>
       )}
 
-      {/* Stats row */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
-        {[
-          {
-            label: "Wallet balance",
-            icon: Wallet,
-            primary: `€${balance.toLocaleString()}`,
-            sub: "available balance",
-            link: { href: "/dashboard/wallet", label: "Add funds" },
-            isPrimary: true,
-          },
-          {
-            label: "Total rentals",
-            icon: Car,
-            primary: completed,
-            sub: "trips completed",
-            link: { href: "/dashboard/rentals", label: "View history" },
-            isPrimary: false,
-          },
-          {
-            label: "Member since",
-            icon: Shield,
-            primary: user.since,
-            isMono: false,
-            sub: "account active",
-            link: { href: "/dashboard/settings", label: "Account settings" },
-            isPrimary: false,
-          },
-        ].map(({ label, icon: Icon, primary, sub, link, isMono = true, isPrimary }) => (
-          <div
-            key={label}
-            className={cn(
-              "bg-card rounded-xl border p-5 flex flex-col gap-2 min-h-35 justify-between",
-              isPrimary ? "border-foreground/20 ring-1 ring-foreground/5" : "border-border",
-            )}
-          >
-            <div className="flex items-center justify-between">
-              <span className="text-[10px] font-semibold tracking-widest uppercase text-muted-foreground">
-                {label}
-              </span>
-              <Icon className="size-4 text-muted-foreground" strokeWidth={1.5} />
-            </div>
-            <div>
-              <div
-                className={cn(
-                  "text-4xl font-semibold leading-none",
-                  isMono && "font-mono tabular-nums",
-                )}
-              >
-                {primary}
-              </div>
-              <div className="text-xs text-muted-foreground mt-1.5">{sub}</div>
-            </div>
-            {isPrimary ? (
-              <Link
-                href={link.href}
-                className={cn(buttonVariants({ size: "sm", variant: "outline" }), "w-fit")}
-              >
-                {link.label}
-              </Link>
-            ) : (
-              <Link
-                href={link.href}
-                className="text-xs font-semibold text-foreground hover:text-muted-foreground transition-colors"
-              >
-                {link.label}
-              </Link>
-            )}
+      {/* Stats row — 2 cards */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+        <Link
+          href="/dashboard/wallet"
+          className={cn(
+            "bg-background rounded-xl border border-foreground/20 ring-1 ring-foreground/5 p-5 flex flex-col gap-2 min-h-35 justify-between",
+            "hover:border-foreground/30 transition-colors cursor-pointer",
+          )}
+        >
+          <div className="flex items-center justify-between">
+            <span className="text-[10px] font-medium tracking-widest uppercase text-muted-foreground">
+              Wallet balance
+            </span>
+            <Wallet className="size-4 text-muted-foreground" strokeWidth={1.5} />
           </div>
-        ))}
+          <div>
+            <div className="text-4xl font-medium leading-none tabular-nums">
+              €{balance.toLocaleString()}
+            </div>
+          </div>
+        </Link>
+
+        <Link
+          href="/dashboard/rentals"
+          className={cn(
+            "bg-background rounded-xl border border-border p-5 flex flex-col gap-2 min-h-35 justify-between",
+            "hover:border-foreground/30 transition-colors cursor-pointer",
+          )}
+        >
+          <div className="flex items-center justify-between">
+            <span className="text-[10px] font-medium tracking-widest uppercase text-muted-foreground">
+              Total rentals
+            </span>
+            <Car className="size-4 text-muted-foreground" strokeWidth={1.5} />
+          </div>
+          <div>
+            <div className="text-4xl font-medium leading-none tabular-nums">{completed}</div>
+          </div>
+        </Link>
       </div>
 
       {/* Quick actions */}
@@ -220,10 +188,10 @@ export default function DashboardPage() {
 
       {/* Recent activity */}
       <div className="flex items-center justify-between mb-2">
-        <h2 className="text-base font-semibold">Recent activity</h2>
+        <h2 className="text-base font-medium">Recent activity</h2>
         <Link
           href="/dashboard/wallet"
-          className="text-xs font-semibold text-foreground hover:text-muted-foreground transition-colors"
+          className="text-xs font-medium text-foreground hover:text-muted-foreground transition-colors"
         >
           View all transactions
         </Link>
@@ -233,6 +201,6 @@ export default function DashboardPage() {
           <TransactionRow key={tx.id} tx={tx} />
         ))}
       </div>
-    </DashShell>
+    </>
   );
 }
