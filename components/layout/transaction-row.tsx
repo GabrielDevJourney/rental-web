@@ -28,14 +28,14 @@ export function TransactionRow({ tx }: TransactionRowProps) {
 
   return (
     <div className="flex items-center gap-3 py-3.5 border-b border-border/60 last:border-0">
-      <div className="size-9 flex-none flex items-center justify-center rounded-full bg-muted">
+      <div className="size-9 flex-none flex items-center justify-center rounded-full border border-border">
         <Icon className="size-4 text-muted-foreground" strokeWidth={1.5} />
       </div>
       <div className="flex-1 min-w-0">
-        <p className="text-sm font-semibold text-foreground truncate">{title}</p>
-        <p className="text-xs text-muted-foreground font-mono mt-0.5">{subtitle}</p>
+        <p className="text-sm font-medium text-foreground truncate">{title}</p>
+        <p className="text-xs text-muted-foreground mt-0.5">{subtitle}</p>
       </div>
-      <span className={cn("text-sm font-semibold font-mono tabular-nums", amountColor)}>
+      <span className={cn("text-sm font-medium tabular-nums", amountColor)}>
         {isCredit ? "+" : "−"}€{Math.abs(tx.amount).toLocaleString()}
       </span>
     </div>
