@@ -7,10 +7,10 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { DashShell } from "@/components/layout/dash-shell";
-import { TierBadge } from "@/components/ui/tier-badge";
-import { StatusChip } from "@/components/ui/status-chip";
-import { EmptyState } from "@/components/ui/empty-state";
+import { SegmentedControl } from "@/components/primitives/segmented-control";
+import { TierBadge } from "@/components/primitives/tier-badge";
+import { StatusChip } from "@/components/primitives/status-chip";
+import { EmptyState } from "@/components/primitives/empty-state";
 import { FLEET } from "@/lib/data";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
@@ -46,55 +46,45 @@ function AddVehicleSheet({
         <div className="flex flex-col gap-4 mt-2">
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <Label className="text-xs font-semibold tracking-[0.06em] uppercase mb-2 block">
+              <Label className="text-xs font-medium tracking-[0.06em] uppercase mb-2 block">
                 Brand
               </Label>
               <Input value={form.brand} onChange={set("brand")} placeholder="Porsche" />
             </div>
             <div>
-              <Label className="text-xs font-semibold tracking-[0.06em] uppercase mb-2 block">
+              <Label className="text-xs font-medium tracking-[0.06em] uppercase mb-2 block">
                 Model
               </Label>
               <Input value={form.model} onChange={set("model")} placeholder="911 GT3" />
             </div>
           </div>
           <div>
-            <Label className="text-xs font-semibold tracking-[0.06em] uppercase mb-2 block">
+            <Label className="text-xs font-medium tracking-[0.06em] uppercase mb-2 block">
               Tier
             </Label>
-            <div className="flex items-center gap-1 bg-muted p-1 rounded-lg">
-              {TIER_OPTIONS.map((t) => (
-                <button
-                  key={t}
-                  onClick={() => setForm((f) => ({ ...f, tier: t }))}
-                  className={cn(
-                    "flex-1 h-7 rounded-md text-[11px] font-semibold transition-all duration-150",
-                    form.tier === t
-                      ? "bg-background text-foreground shadow-sm"
-                      : "text-muted-foreground hover:text-foreground",
-                  )}
-                >
-                  {t}
-                </button>
-              ))}
-            </div>
+            <SegmentedControl
+              id="tier-select"
+              options={TIER_OPTIONS.map((t) => ({ key: t, label: t }))}
+              value={form.tier}
+              onChange={(t) => setForm((f) => ({ ...f, tier: t as Tier }))}
+            />
           </div>
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <Label className="text-xs font-semibold tracking-[0.06em] uppercase mb-2 block">
+              <Label className="text-xs font-medium tracking-[0.06em] uppercase mb-2 block">
                 Power (HP)
               </Label>
               <Input type="number" value={form.power} onChange={set("power")} placeholder="510" />
             </div>
             <div>
-              <Label className="text-xs font-semibold tracking-[0.06em] uppercase mb-2 block">
+              <Label className="text-xs font-medium tracking-[0.06em] uppercase mb-2 block">
                 Price / day (€)
               </Label>
               <Input type="number" value={form.eur} onChange={set("eur")} placeholder="180" />
             </div>
           </div>
           <Button
-            className="w-full h-11 font-semibold mt-1"
+            className="w-full h-11 font-medium mt-1"
             onClick={() => {
               onAdd({
                 ...form,
@@ -117,7 +107,7 @@ function Th({ children, right }: { children?: React.ReactNode; right?: boolean }
   return (
     <div
       className={cn(
-        "text-[11px] font-semibold tracking-[0.07em] uppercase text-muted-foreground",
+        "text-[11px] font-medium tracking-[0.07em] uppercase text-muted-foreground",
         right && "text-right",
       )}
     >
@@ -133,25 +123,21 @@ export default function AdminFleetPage() {
   const cols = "52px 1.6fr 1fr 1.1fr 1fr 1fr";
 
   return (
-    <DashShell
-      title="Fleet Management"
-      maxWidth={1080}
-      action={
+    <>
+      <div className="flex items-center justify-between mb-7">
         <Button onClick={() => setSheetOpen(true)}>
           <Plus className="size-4 mr-2" />
           Add vehicle
         </Button>
-      }
-    >
+      </div>
       <p className="text-sm text-muted-foreground mb-5">
-        <span className="font-mono font-semibold text-foreground">{fleet.length}</span> vehicles in
-        fleet
+        <span className="font-medium text-foreground">{fleet.length}</span> vehicles in fleet
       </p>
 
       <div className="rounded-xl border border-border overflow-hidden">
         {/* Header */}
         <div
-          className="grid gap-3.5 px-5 py-3.5 bg-muted/60 border-b border-border items-center"
+          className="grid gap-3.5 px-5 py-3.5 bg-background border-b border-border items-center"
           style={{ gridTemplateColumns: cols }}
         >
           <Th />
@@ -182,16 +168,16 @@ export default function AdminFleetPage() {
               )}
             </div>
             <div className="min-w-0">
-              <p className="text-sm font-semibold truncate">
+              <p className="text-sm font-medium truncate">
                 {c.brand} {c.model}
               </p>
-              <p className="text-xs text-muted-foreground font-mono mt-0.5">
+              <p className="text-xs text-muted-foreground mt-0.5">
                 {c.variant} · {c.year}
               </p>
             </div>
             <TierBadge tier={c.tier} />
             <StatusChip status={c.status} />
-            <span className="text-sm font-semibold font-mono">€{c.eur}</span>
+            <span className="text-sm font-medium">€{c.eur}</span>
             <div className="flex items-center gap-1 justify-end">
               <button className="text-xs text-muted-foreground hover:text-foreground transition-colors px-2 py-1">
                 Edit
@@ -254,6 +240,6 @@ export default function AdminFleetPage() {
           }
         }}
       />
-    </DashShell>
+    </>
   );
 }
