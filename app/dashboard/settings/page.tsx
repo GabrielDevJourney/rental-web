@@ -5,9 +5,8 @@ import { Pencil } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { DashShell } from "@/components/layout/dash-shell";
+import { SegmentedControl } from "@/components/primitives/segmented-control";
 import { useApp } from "@/lib/context";
-import { cn } from "@/lib/utils";
 import { toast } from "sonner";
 
 function EditRow({
@@ -26,7 +25,7 @@ function EditRow({
 
   return (
     <div className="flex items-center gap-4 py-4 border-b border-border/60 last:border-0">
-      <div className="text-[10px] font-semibold tracking-widest uppercase text-muted-foreground w-28 flex-none">
+      <div className="text-[10px] font-medium tracking-widest uppercase text-muted-foreground w-28 flex-none">
         {label}
       </div>
       {editing ? (
@@ -40,7 +39,7 @@ function EditRow({
           />
           <Button
             size="sm"
-            className="h-9 text-xs font-semibold"
+            className="h-9 text-xs font-medium"
             onClick={() => {
               onSave(v);
               setEditing(false);
@@ -62,7 +61,7 @@ function EditRow({
         </div>
       ) : (
         <>
-          <div className="flex-1 text-sm font-medium text-foreground font-mono">{value}</div>
+          <div className="flex-1 text-sm font-medium text-foreground">{value}</div>
           <button
             onClick={() => setEditing(true)}
             aria-label={`Edit ${label}`}
@@ -87,7 +86,7 @@ function SettingsSection({
 }) {
   return (
     <section className="mb-9">
-      <h2 className="text-base font-semibold mb-1">{title}</h2>
+      <h2 className="text-base font-medium mb-1">{title}</h2>
       {desc && <p className="text-xs text-muted-foreground mb-4">{desc}</p>}
       {children}
     </section>
@@ -104,18 +103,18 @@ export default function SettingsPage() {
   };
 
   return (
-    <DashShell title="Settings" maxWidth={640}>
+    <>
       <SettingsSection title="Profile">
-        <div className="bg-card rounded-xl border border-border px-5 pt-1 pb-1">
+        <div className="bg-background rounded-xl border border-border px-5 pt-1 pb-1">
           <EditRow label="First name" value={user.first} onSave={upd("first")} />
           <EditRow label="Last name" value={user.last} onSave={upd("last")} />
           <EditRow label="Email" value={user.email} onSave={upd("email")} type="email" />
           <EditRow label="Age" value={user.age} onSave={upd("age")} type="number" />
           <div className="flex items-center gap-4 py-4">
-            <div className="text-[10px] font-semibold tracking-widest uppercase text-muted-foreground w-28 flex-none">
+            <div className="text-[10px] font-medium tracking-widest uppercase text-muted-foreground w-28 flex-none">
               Phone
             </div>
-            <div className="flex-1 text-sm font-medium text-foreground font-mono">{user.phone}</div>
+            <div className="flex-1 text-sm font-medium text-foreground">{user.phone}</div>
             <button
               className="size-8 flex items-center justify-center rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
               onClick={() => toast.info("Phone editing coming soon")}
@@ -127,34 +126,25 @@ export default function SettingsPage() {
       </SettingsSection>
 
       <SettingsSection title="Language">
-        <div className="flex items-center gap-1 bg-muted p-1 rounded-lg w-fit">
-          {[
-            ["EN", "English"],
-            ["PT", "Português"],
-          ].map(([k, l]) => (
-            <button
-              key={k}
-              onClick={() => {
-                setLang(k);
-                toast.success(`Language set to ${l}`);
-              }}
-              className={cn(
-                "h-8 px-4 rounded-md text-xs font-semibold transition-all duration-150",
-                lang === k
-                  ? "bg-background text-foreground shadow-sm"
-                  : "text-muted-foreground hover:text-foreground",
-              )}
-            >
-              {l}
-            </button>
-          ))}
-        </div>
+        <SegmentedControl
+          id="lang-switch"
+          options={[
+            { key: "EN", label: "English" },
+            { key: "PT", label: "Português" },
+          ]}
+          value={lang}
+          onChange={(k) => {
+            const label = k === "EN" ? "English" : "Português";
+            setLang(k);
+            toast.success(`Language set to ${label}`);
+          }}
+        />
       </SettingsSection>
 
       <SettingsSection title="Security">
-        <div className="bg-card rounded-xl border border-border p-5 flex items-center justify-between gap-4">
+        <div className="bg-background rounded-xl border border-border p-5 flex items-center justify-between gap-4">
           <div>
-            <p className="text-sm font-semibold text-foreground">Password</p>
+            <p className="text-sm font-medium text-foreground">Password</p>
             <p className="text-xs text-muted-foreground mt-0.5">Last changed 3 months ago</p>
           </div>
           <Button variant="secondary" size="sm" onClick={() => setPwModal(true)}>
@@ -164,10 +154,10 @@ export default function SettingsPage() {
       </SettingsSection>
 
       <SettingsSection title="Danger zone">
-        <div className="bg-card rounded-xl border border-destructive/30 p-5">
-          <div className="flex items-start justify-between gap-4 flex-wrap">
+        <div className="bg-background rounded-xl border border-destructive/30 p-5">
+          <div className="flex items-center justify-between gap-4 flex-wrap">
             <div className="flex-1 min-w-55">
-              <p className="text-sm font-semibold text-foreground">Deactivate account</p>
+              <p className="text-sm font-medium text-foreground">Deactivate account</p>
               <p className="text-xs text-muted-foreground mt-1 max-w-sm">
                 Permanently disable your account and forfeit your remaining credit balance. This
                 cannot be undone.
@@ -197,14 +187,14 @@ export default function SettingsPage() {
               { label: "Confirm new password", placeholder: "Re-enter new password" },
             ].map(({ label, placeholder }) => (
               <div key={label}>
-                <label className="text-xs font-semibold tracking-[0.06em] uppercase text-muted-foreground block mb-2">
+                <label className="text-xs font-medium tracking-[0.06em] uppercase text-muted-foreground block mb-2">
                   {label}
                 </label>
                 <Input type="password" placeholder={placeholder} />
               </div>
             ))}
             <Button
-              className="w-full h-11 font-semibold mt-1"
+              className="w-full h-11 font-medium mt-1"
               onClick={() => {
                 setPwModal(false);
                 toast.success("Password changed");
@@ -215,6 +205,6 @@ export default function SettingsPage() {
           </div>
         </DialogContent>
       </Dialog>
-    </DashShell>
+    </>
   );
 }
