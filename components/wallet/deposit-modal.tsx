@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import { Check } from "lucide-react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
-import { OTPInput } from "@/components/ui/otp-input";
+import { OTPInput } from "@/components/primitives/otp-input";
 import { cn } from "@/lib/utils";
 
 const QUICK_AMOUNTS = [100, 250, 500, 1000];
@@ -68,18 +68,18 @@ export function DepositModal({ open, onOpenChange, email, onDone }: DepositModal
         {step === 1 && (
           <div>
             <DialogHeader>
-              <DialogTitle className="text-xl font-semibold">Add funds to wallet</DialogTitle>
+              <DialogTitle className="text-xl font-medium">Add funds to wallet</DialogTitle>
             </DialogHeader>
             <p className="text-sm text-muted-foreground mt-1 mb-5">
               How much would you like to add?
             </p>
 
             <div className="mb-2">
-              <label className="text-xs font-semibold tracking-[0.06em] uppercase text-muted-foreground block mb-2">
+              <label className="text-xs font-medium tracking-[0.06em] uppercase text-muted-foreground block mb-2">
                 Amount
               </label>
               <div className="relative">
-                <span className="absolute left-3 top-1/2 -translate-y-1/2 text-sm font-semibold text-muted-foreground pointer-events-none">
+                <span className="absolute left-3 top-1/2 -translate-y-1/2 text-sm font-medium text-muted-foreground pointer-events-none">
                   €
                 </span>
                 <input
@@ -88,9 +88,9 @@ export function DepositModal({ open, onOpenChange, email, onDone }: DepositModal
                   value={amountInput}
                   onChange={(e) => handleAmountChange(e.target.value)}
                   className={cn(
-                    "w-full h-11 pl-7 pr-3 rounded-lg border border-input bg-background",
-                    "text-base font-semibold font-mono tabular-nums",
-                    "focus:outline-none focus:ring-2 focus:ring-ring/20 focus:border-foreground",
+                    "w-full h-11 pl-7 pr-3 rounded-lg border border-input bg-background font-sans",
+                    "text-base font-medium tabular-nums",
+                    "focus:outline-none focus:ring-1 focus:ring-ring/20 focus:border-foreground",
                   )}
                 />
               </div>
@@ -105,19 +105,20 @@ export function DepositModal({ open, onOpenChange, email, onDone }: DepositModal
                     setAmountInput(String(q));
                   }}
                   className={cn(
-                    "h-8 px-4 rounded-full text-xs font-semibold font-mono transition-all duration-150 border",
+                    "h-8 px-4 rounded-full text-xs font-medium font-sans transition-all duration-150 border",
                     amount === q
                       ? "bg-primary text-primary-foreground border-primary"
                       : "bg-background text-muted-foreground border-border hover:border-foreground/30 hover:text-foreground",
                   )}
                 >
-                  {q}
+                  €{q}
                 </button>
               ))}
             </div>
 
             <Button
-              className="w-full h-11 font-semibold"
+              variant="outline"
+              className="w-full h-11 font-medium hover:bg-foreground hover:text-background transition-colors"
               disabled={!amount || amount < 50}
               onClick={() => setStep(2)}
             >
@@ -129,11 +130,11 @@ export function DepositModal({ open, onOpenChange, email, onDone }: DepositModal
         {step === 2 && (
           <div>
             <DialogHeader>
-              <DialogTitle className="text-xl font-semibold">Check your email</DialogTitle>
+              <DialogTitle className="text-xl font-medium">Check your email</DialogTitle>
             </DialogHeader>
             <p className="text-sm text-muted-foreground mt-1 mb-5">
               We sent a 6-digit code to{" "}
-              <span className="font-semibold text-foreground">{email}</span>.
+              <span className="font-medium text-foreground">{email}</span>.
             </p>
 
             <OTPInput
@@ -152,12 +153,12 @@ export function DepositModal({ open, onOpenChange, email, onDone }: DepositModal
             <p className="text-sm text-muted-foreground mt-5">
               Didn't receive it?{" "}
               {resend > 0 ? (
-                <span className="font-mono text-foreground">
+                <span className="text-foreground">
                   Resend in 0:{String(resend).padStart(2, "0")}
                 </span>
               ) : (
                 <button
-                  className="font-semibold text-foreground underline-offset-2 hover:underline"
+                  className="font-medium text-foreground underline-offset-2 hover:underline"
                   onClick={() => setResend(45)}
                 >
                   Resend code
@@ -173,18 +174,19 @@ export function DepositModal({ open, onOpenChange, email, onDone }: DepositModal
 
         {step === 3 && (
           <div className="text-center py-2">
-            <div className="size-16 rounded-full bg-muted flex items-center justify-center mx-auto mb-5">
-              <Check className="size-7 text-foreground" strokeWidth={2.5} />
+            <div className="size-16 rounded-full border border-border flex items-center justify-center mx-auto mb-5">
+              <Check className="size-7 text-foreground" strokeWidth={2} />
             </div>
-            <h2 className="text-xl font-semibold mb-1">Funds added</h2>
+            <h2 className="text-xl font-medium mb-1">Funds added</h2>
             <p className="text-sm text-muted-foreground">
-              <span className="font-semibold font-mono text-foreground">
+              <span className="font-medium text-foreground">
                 €{amount.toLocaleString()}
               </span>{" "}
               have been added to your wallet.
             </p>
             <Button
-              className="w-full h-11 font-semibold mt-6"
+              variant="outline"
+              className="w-full h-11 font-medium mt-6 hover:bg-foreground hover:text-background transition-colors"
               onClick={() => {
                 onDone(amount);
                 onOpenChange(false);
