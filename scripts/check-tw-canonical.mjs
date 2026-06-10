@@ -9,13 +9,18 @@ import { join, extname, relative } from "node:path";
 const ROOT = new URL("..", import.meta.url).pathname;
 const IGNORE = new Set(["node_modules", ".next", ".git", "dist", "out"]);
 
-// Tailwind v4 spacing scale in pixels (0.5rem steps → 2px, plus full 4px steps)
-const SPACING_PX = new Set([2, 6, 10, 14]); // fractional: 0.5, 1.5, 2.5, 3.5
-for (let i = 0; i <= 96; i++) SPACING_PX.add(i * 4);
+// Tailwind v4 spacing scale in pixels.
+// Full 4px steps (0, 4, 8 … 1600px) + half-steps (2, 6, 10 … i.e. N×4-2).
+const SPACING_PX = new Set();
+for (let i = 0; i <= 400; i++) {
+  SPACING_PX.add(i * 4);       // 0, 4, 8 … 1600
+  if (i > 0) SPACING_PX.add(i * 4 - 2); // 2, 6, 10, 14 … (half-steps)
+}
 
 function spacingScale(px) {
-  const frac = { 2: "0.5", 6: "1.5", 10: "2.5", 14: "3.5" };
-  return frac[px] ?? String(px / 4);
+  const n = parseInt(px, 10);
+  if (n % 4 === 2) return `${(n - 2) / 4}.5`; // 2→0.5, 6→1.5, 10→2.5, 22→5.5 …
+  return String(n / 4);
 }
 
 const SPACING_PROPS = [
@@ -26,6 +31,9 @@ const SPACING_PROPS = [
   "inset", "inset-x", "inset-y",
   "top", "right", "bottom", "left",
 ].join("|");
+
+// rounded shorthand map — Tailwind v4 default border-radius scale
+const ROUNDED_MAP = { 2: "xs", 4: "sm", 6: "md", 8: "lg", 12: "xl", 16: "2xl", 24: "3xl" };
 
 const RULES = [
   {
@@ -40,11 +48,20 @@ const RULES = [
     re: /\btracking-\[0\.1em\]/g,
     suggest: () => "tracking-widest",
   },
+  // Spacing properties with [Npx] → canonical scale class
   {
     re: new RegExp(`\\b(${SPACING_PROPS})-\\[(\\d+)px\\]`, "g"),
     suggest: (_, prop, px) => {
       const n = parseInt(px, 10);
       return SPACING_PX.has(n) ? `${prop}-${spacingScale(n)}` : null;
+    },
+  },
+  // rounded[-variant]-[Npx] → rounded[-variant]-{xs|sm|md|lg|xl|2xl|3xl}
+  {
+    re: /\brounded(?:-(?:tl|tr|bl|br|t|r|b|l|s|e|ss|se|es|ee))?\-\[(\d+)px\]/g,
+    suggest: (m, px) => {
+      const val = ROUNDED_MAP[parseInt(px, 10)];
+      return val ? m.replace(`[${px}px]`, val) : null;
     },
   },
 ];
