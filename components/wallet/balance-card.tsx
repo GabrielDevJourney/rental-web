@@ -19,16 +19,16 @@ export function BalanceCard({ balance, onAddCredits, className }: BalanceCardPro
         className,
       )}
     >
-      <p className="text-xs font-semibold tracking-[0.12em] uppercase text-primary-foreground/50 mb-2">
+      <p className="text-xs font-medium tracking-[0.12em] uppercase text-primary-foreground/50 mb-2">
         Your balance
       </p>
-      <p className="font-mono tabular-nums leading-none text-[clamp(56px,9vw,88px)] font-semibold text-primary-foreground">
+      <p className="tabular-nums leading-none text-[clamp(56px,9vw,88px)] font-medium text-primary-foreground">
         €{balance.toLocaleString()}
       </p>
       <div className="mt-6">
         <Button
           onClick={onAddCredits}
-          className="bg-primary-foreground text-primary hover:bg-primary-foreground/90 w-48 h-11 font-semibold"
+          className="bg-primary-foreground text-primary hover:bg-primary-foreground/90 w-48 h-11 font-medium"
         >
           <Plus className="size-4 mr-2" />
           Add funds
