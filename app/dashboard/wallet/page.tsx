@@ -1,13 +1,10 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { Plus } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { DashShell } from "@/components/layout/dash-shell";
 import { TransactionRow } from "@/components/layout/transaction-row";
 import { BalanceCard } from "@/components/wallet/balance-card";
 import { DepositModal } from "@/components/wallet/deposit-modal";
-import { EmptyState } from "@/components/ui/empty-state";
+import { EmptyState } from "@/components/primitives/empty-state";
 import { useApp } from "@/lib/context";
 import { cn } from "@/lib/utils";
 import type { TransactionType } from "@/types";
@@ -34,28 +31,19 @@ export default function WalletPage() {
   const shown = txns.slice((page - 1) * PER, page * PER);
 
   return (
-    <DashShell
-      title="Wallet"
-      maxWidth={920}
-      action={
-        <Button onClick={() => setModalOpen(true)}>
-          <Plus className="size-4 mr-2" />
-          Add funds
-        </Button>
-      }
-    >
+    <>
       <BalanceCard balance={balance} onAddCredits={() => setModalOpen(true)} className="mb-9" />
 
       {/* History header */}
       <div className="flex items-center justify-between flex-wrap gap-3 mb-4">
-        <h2 className="text-base font-semibold">Transaction history</h2>
+        <h2 className="text-base font-medium">Transaction history</h2>
         <div className="flex items-center gap-2">
           {FILTERS.map(({ value, label }) => (
             <button
               key={value}
               onClick={() => setFilter(value)}
               className={cn(
-                "h-7 px-3 rounded-full text-xs font-semibold transition-all duration-150 border",
+                "h-7 px-3 rounded-full text-xs font-medium transition-all duration-150 border",
                 filter === value
                   ? "bg-primary text-primary-foreground border-primary"
                   : "bg-background text-muted-foreground border-border hover:border-foreground/30 hover:text-foreground",
@@ -88,7 +76,7 @@ export default function WalletPage() {
                   key={i}
                   onClick={() => setPage(i + 1)}
                   className={cn(
-                    "size-9 rounded-lg font-semibold font-mono text-sm transition-colors",
+                    "size-9 rounded-lg font-medium text-sm transition-colors",
                     page === i + 1
                       ? "bg-primary text-primary-foreground"
                       : "border border-border text-muted-foreground hover:text-foreground hover:border-foreground/30",
@@ -108,6 +96,6 @@ export default function WalletPage() {
         email={user.email}
         onDone={(amount) => addFunds(amount)}
       />
-    </DashShell>
+    </>
   );
 }
