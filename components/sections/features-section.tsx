@@ -1,6 +1,6 @@
 import { HugeiconsIcon } from "@hugeicons/react";
 import { Wallet01Icon, Diamond01Icon, Tag01Icon } from "@hugeicons/core-free-icons";
-import { RevealSection } from "@/components/ui/reveal-section";
+import { RevealSection } from "@/components/primitives/reveal-section";
 import { FEATURES } from "@/lib/data";
 
 const FEATURE_ICONS: Record<string, React.ComponentType<{ className?: string }>> = {

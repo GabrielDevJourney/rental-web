@@ -8,7 +8,7 @@ import {
   Shield01Icon,
   Key01Icon,
 } from "@hugeicons/core-free-icons";
-import { RevealSection } from "@/components/ui/reveal-section";
+import { RevealSection } from "@/components/primitives/reveal-section";
 import { STEPS } from "@/lib/data";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
