@@ -51,7 +51,7 @@ export default function RegisterPage() {
 
   return (
     <div className="min-h-[calc(100vh-var(--nav-height))] flex items-center justify-center px-5 py-12">
-      <div className="w-full max-w-[460px]">
+      <div className="w-full max-w-115">
         <div className="text-center mb-8">
           <div className="inline-flex mb-6">
             <Link href="/">
@@ -60,7 +60,7 @@ export default function RegisterPage() {
           </div>
           <h1 className="text-display-lg font-semibold leading-tight">Create your account</h1>
           <p className="text-sm text-muted-foreground mt-1.5">
-            Join 1,200+ drivers who&apos;ve already booked with Driveline.
+            Join 1,200+ drivers who&apos;ve already booked with Exodus.
           </p>
         </div>
 

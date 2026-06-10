@@ -621,8 +621,8 @@ export const STATS: Stat[] = [
 
 export const ACCOUNTS: Account[] = [
   {
-    name: "Andrea Vasquez",
-    email: "andrea@driveline.io",
+    name: "Gabriel Vasquez",
+    email: "gabriel@exodus.io",
     role: "USER",
     status: "ACTIVE",
     since: "Jan 2025",
@@ -657,7 +657,7 @@ export const ACCOUNTS: Account[] = [
   },
   {
     name: "James Okafor",
-    email: "james.o@driveline.io",
+    email: "james.o@exodus.io",
     role: "ADMIN",
     status: "ACTIVE",
     since: "Aug 2024",
@@ -680,14 +680,14 @@ export const LOCATIONS = [
 ];
 
 export const MOCK_USER: User = {
-  name: "Andrea Vasquez",
-  first: "Andrea",
+  name: "Gabriel Vasquez",
+  first: "Gabriel",
   last: "Vasquez",
-  email: "andrea@driveline.io",
+  email: "gabriel@exodus.io",
   age: 31,
   phone: "+351 912 345 678",
   since: "January 2025",
-  initials: "AV",
+  initials: "GV",
 };
 
 export function carById(id: string): Vehicle | undefined {

@@ -12,8 +12,8 @@ const instrumentSerif = Instrument_Serif({
 });
 
 export const metadata: Metadata = {
-  title: "Driveline — Luxury Car Rental",
-  description: "The luxury rental platform, without the complexity.",
+  title: "Exodus — Exotic Car Rental",
+  description: "The exotic rental platform, without the complexity.",
 };
 
 export default function RootLayout({

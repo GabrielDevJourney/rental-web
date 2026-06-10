@@ -37,8 +37,8 @@ export function TopNav() {
           : "bg-background border-b border-transparent",
       )}
     >
-      <div className="w-full max-w-[1280px] mx-auto px-8 flex items-center justify-between">
-        <Link href="/" aria-label="Driveline home">
+      <div className="w-full max-w-320 mx-auto px-8 flex items-center justify-between">
+        <Link href="/" aria-label="Exodus home">
           <Logo />
         </Link>
 

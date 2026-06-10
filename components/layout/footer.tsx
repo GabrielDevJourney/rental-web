@@ -39,7 +39,7 @@ export function Footer() {
           <div>
             <Logo />
             <p className="text-sm text-muted-foreground mt-3 max-w-55 leading-relaxed">
-              The luxury rental platform, without the complexity.
+              The exotic rental platform, without the complexity.
             </p>
           </div>
           {COLS.map(({ heading, links }) => (
@@ -61,7 +61,7 @@ export function Footer() {
         </div>
         <div className="mt-10 pt-6">
           <span className="text-xs text-muted-foreground">
-            © 2026 Driveline. A fictional luxury rental concept.
+            © 2026 Exodus. A fictional exotic rental concept.
           </span>
         </div>
       </div>
