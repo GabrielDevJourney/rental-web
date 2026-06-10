@@ -24,7 +24,7 @@ export function EmptyState({ icon, title, description, action }: EmptyStateProps
         {Icon && <Icon className="size-5 text-muted-foreground" strokeWidth={1.5} />}
       </div>
       <h3 className="text-sm font-semibold text-foreground mb-1">{title}</h3>
-      <p className="text-sm text-muted-foreground max-w-[280px] leading-relaxed">{description}</p>
+      <p className="text-sm text-muted-foreground max-w-70 leading-relaxed">{description}</p>
       {action && <div className="mt-5">{action}</div>}
     </div>
   );

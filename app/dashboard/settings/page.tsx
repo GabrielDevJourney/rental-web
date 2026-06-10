@@ -26,7 +26,7 @@ function EditRow({
 
   return (
     <div className="flex items-center gap-4 py-4 border-b border-border/60 last:border-0">
-      <div className="text-[10px] font-semibold tracking-[0.1em] uppercase text-muted-foreground w-28 flex-none">
+      <div className="text-[10px] font-semibold tracking-widest uppercase text-muted-foreground w-28 flex-none">
         {label}
       </div>
       {editing ? (
@@ -112,7 +112,7 @@ export default function SettingsPage() {
           <EditRow label="Email" value={user.email} onSave={upd("email")} type="email" />
           <EditRow label="Age" value={user.age} onSave={upd("age")} type="number" />
           <div className="flex items-center gap-4 py-4">
-            <div className="text-[10px] font-semibold tracking-[0.1em] uppercase text-muted-foreground w-28 flex-none">
+            <div className="text-[10px] font-semibold tracking-widest uppercase text-muted-foreground w-28 flex-none">
               Phone
             </div>
             <div className="flex-1 text-sm font-medium text-foreground font-mono">{user.phone}</div>
@@ -166,7 +166,7 @@ export default function SettingsPage() {
       <SettingsSection title="Danger zone">
         <div className="bg-card rounded-xl border border-destructive/30 p-5">
           <div className="flex items-start justify-between gap-4 flex-wrap">
-            <div className="flex-1 min-w-[220px]">
+            <div className="flex-1 min-w-55">
               <p className="text-sm font-semibold text-foreground">Deactivate account</p>
               <p className="text-xs text-muted-foreground mt-1 max-w-sm">
                 Permanently disable your account and forfeit your remaining credit balance. This

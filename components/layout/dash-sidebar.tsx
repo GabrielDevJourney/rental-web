@@ -78,7 +78,7 @@ export function DashSidebar() {
       </nav>
 
       <div className="mt-4 px-3.5 pt-1">
-        <p className="text-[10px] font-semibold tracking-[0.1em] uppercase text-muted-foreground mb-1.5">
+        <p className="text-[10px] font-semibold tracking-widest uppercase text-muted-foreground mb-1.5">
           Operations
         </p>
       </div>

@@ -1,12 +1,12 @@
-@import url('https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap");
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
 @custom-variant dark (&:is(.dark *));
 
+/* Color aliases — inline because they reference runtime CSS vars */
 @theme inline {
-  /* Core color tokens — warm near-white palette */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -26,7 +26,6 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
 
-  /* Semantic status colors */
   --color-success: var(--success);
   --color-success-subtle: var(--success-subtle);
   --color-info: var(--info);
@@ -35,17 +34,18 @@
   --color-warning-subtle: var(--warning-subtle);
   --color-danger-subtle: var(--danger-subtle);
 
-  /* Typography */
-  --font-sans: 'Google Sans', system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), monospace;
+  /* Font aliases — reference next/font CSS vars injected on <html> */
   --font-serif: var(--font-instrument-serif), Georgia, serif;
+}
 
-  /* Custom display type scale — Tailwind generates text-display-2xl etc. */
+/* Literal values — generates utility classes (text-display-*, radius-*, etc.) */
+@theme {
+  --font-sans: "Google Sans", system-ui, sans-serif;
+
   --font-size-display-2xl: clamp(52px, 7.5vw, 96px);
   --font-size-display-xl: clamp(32px, 5vw, 56px);
   --font-size-display-lg: clamp(26px, 4vw, 42px);
 
-  /* Border radius */
   --radius-sm: 6px;
   --radius-md: 10px;
   --radius-lg: 14px;
@@ -53,34 +53,40 @@
   --radius-2xl: 28px;
   --radius-full: 9999px;
 
-  /* Motion */
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
   --ease-smooth: cubic-bezier(0.16, 1, 0.3, 1);
 
-  /* Layout */
   --nav-height: 56px;
   --sidebar-width: 248px;
+
+  --animate-marquee: marquee 32s linear infinite;
+  --animate-marquee-slow: marquee 40s linear infinite;
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
 }
 
 :root {
-  /* Core palette — warm near-white */
-  --background: #fafaf9;
+  /* Core palette — architectural white */
+  --background: #ffffff;
   --foreground: #18160f;
-  --card: #f4f3f1;
+  --card: #f1f0ee;
   --card-foreground: #18160f;
-  --popover: #fafaf9;
+  --popover: #f8f7f5;
   --popover-foreground: #18160f;
   --primary: #18160f;
   --primary-foreground: #f5f3ee;
-  --secondary: #edecea;
+  --secondary: #eae9e5;
   --secondary-foreground: #18160f;
-  --muted: #edecea;
-  --muted-foreground: #7b776d;
-  --accent: #edecea;
+  --muted: #eae9e5;
+  --muted-foreground: #6e6a61;
+  --accent: #eae9e5;
   --accent-foreground: #18160f;
   --destructive: #dc2626;
-  --border: #e3e1dc;
-  --input: #edece8;
+  --border: #d8d6d0;
+  --input: #eae9e5;
   --ring: #18160f;
   --radius: 0.875rem;
 
@@ -98,6 +104,7 @@
   * {
     @apply border-border outline-ring/50;
   }
+
   body {
     @apply bg-background text-foreground font-sans antialiased;
   }

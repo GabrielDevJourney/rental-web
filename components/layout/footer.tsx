@@ -6,9 +6,9 @@ const COLS = [
     heading: "Fleet",
     links: [
       { label: "All Cars", href: "/fleet" },
-      { label: "DAILY", href: "/fleet?tier=DAILY" },
-      { label: "SPORT", href: "/fleet?tier=SPORT" },
-      { label: "EXCLUSIVE", href: "/fleet?tier=EXCLUSIVE" },
+      { label: "Daily", href: "/fleet?tier=DAILY" },
+      { label: "Sport", href: "/fleet?tier=SPORT" },
+      { label: "Exclusive", href: "/fleet?tier=EXCLUSIVE" },
     ],
   },
   {
@@ -33,18 +33,18 @@ const COLS = [
 
 export function Footer() {
   return (
-    <footer className="mt-24 bg-card border-t border-border">
-      <div className="max-w-[1280px] mx-auto px-8 py-14">
+    <footer className="mt-24 border-t border-border">
+      <div className="max-w-7xl mx-auto px-8 py-14">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-[1.4fr_repeat(3,1fr)]">
           <div>
             <Logo />
-            <p className="text-sm text-muted-foreground mt-3 max-w-[220px] leading-relaxed">
-              The luxury car rental platform built on credits, not complexity.
+            <p className="text-sm text-muted-foreground mt-3 max-w-55 leading-relaxed">
+              The luxury rental platform, without the complexity.
             </p>
           </div>
           {COLS.map(({ heading, links }) => (
             <div key={heading} className="flex flex-col gap-3">
-              <span className="text-[10.5px] font-semibold tracking-[0.1em] uppercase text-muted-foreground">
+              <span className="text-[10.5px] font-semibold tracking-widest uppercase text-muted-foreground">
                 {heading}
               </span>
               {links.map(({ label, href }) => (
@@ -59,11 +59,10 @@ export function Footer() {
             </div>
           ))}
         </div>
-        <div className="mt-10 pt-6 border-t border-border flex flex-col sm:flex-row justify-between gap-3">
+        <div className="mt-10 pt-6">
           <span className="text-xs text-muted-foreground">
             © 2026 Driveline. A fictional luxury rental concept.
           </span>
-          <span className="text-xs text-muted-foreground">Lisbon · Porto · Faro · Geneva</span>
         </div>
       </div>
     </footer>

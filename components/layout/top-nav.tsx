@@ -25,7 +25,7 @@ export function TopNav() {
   }, []);
 
   const ctaHref = isLoggedIn ? "/dashboard" : "/auth/register";
-  const ctaLabel = isLoggedIn ? "Dashboard →" : "Start Driving →";
+  const ctaLabel = isLoggedIn ? "Dashboard" : "Start Driving";
 
   return (
     <header

@@ -41,7 +41,7 @@ export default function LoginPage() {
 
   return (
     <div className="min-h-[calc(100vh-var(--nav-height))] flex items-center justify-center px-5 py-12">
-      <div className="w-full max-w-[384px]">
+      <div className="w-full max-w-96">
         <div className="text-center mb-8">
           <div className="inline-flex mb-6">
             <Link href="/">

@@ -1,13 +1,8 @@
 import type { Metadata } from "next";
-import { Geist_Mono, Instrument_Serif } from "next/font/google";
+import { Instrument_Serif } from "next/font/google";
 import "./globals.css";
 import { AppProvider } from "@/lib/context";
 import { Toaster } from "@/components/ui/sonner";
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
 
 const instrumentSerif = Instrument_Serif({
   variable: "--font-instrument-serif",
@@ -18,7 +13,7 @@ const instrumentSerif = Instrument_Serif({
 
 export const metadata: Metadata = {
   title: "Driveline — Luxury Car Rental",
-  description: "The luxury car rental platform built on credits, not complexity.",
+  description: "The luxury rental platform, without the complexity.",
 };
 
 export default function RootLayout({
@@ -27,10 +22,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${geistMono.variable} ${instrumentSerif.variable} h-full antialiased`}
-    >
+    <html lang="en" className={`${instrumentSerif.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col bg-background text-foreground">
         <AppProvider>
           {children}
