@@ -1,6 +1,7 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, Suspense } from "react";
+import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { ChevronLeft, ChevronRight, SlidersHorizontal, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -66,11 +67,19 @@ function SortMenu({ value, onChange }: { value: SortKey; onChange: (v: SortKey) 
   );
 }
 
-export default function FleetPage() {
+const VALID_TIERS: Array<Tier | "ALL"> = ["ALL", "DAILY", "SPORT", "TRACK", "EXCLUSIVE"];
+
+function FleetPageInner() {
+  const searchParams = useSearchParams();
   const [tier, setTier] = useState<Tier | "ALL">("ALL");
   const [sort, setSort] = useState<SortKey>("price-asc");
   const [page, setPage] = useState(1);
   const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    const t = searchParams.get("tier") as Tier | null;
+    setTier(t && VALID_TIERS.includes(t) ? t : "ALL");
+  }, [searchParams]);
 
   useEffect(() => {
     setLoading(true);
@@ -96,7 +105,7 @@ export default function FleetPage() {
   const shown = cars.slice((page - 1) * PER, page * PER);
 
   return (
-    <div className="max-w-[1200px] mx-auto px-6 md:px-8 pt-9 pb-20">
+    <div className="max-w-300 mx-auto px-6 md:px-8 pt-9 pb-20">
       {/* Breadcrumb */}
       <div className="flex items-center gap-1.5 text-xs text-muted-foreground mb-5">
         <Link href="/" className="hover:text-foreground transition-colors">
@@ -112,14 +121,14 @@ export default function FleetPage() {
           {tier !== "ALL" && (
             <>
               {" "}
-              in <span className="font-medium text-foreground">{tier}</span>
+              in <span className="font-medium text-foreground">{tier.charAt(0) + tier.slice(1).toLowerCase()}</span>
             </>
           )}
         </p>
       </div>
 
       {/* Filter bar */}
-      <div className="sticky top-[var(--nav-height)] z-40 bg-background/95 backdrop-blur-sm py-3 border-b border-border mb-7 flex items-center justify-between gap-4 flex-wrap">
+      <div className="sticky top-(--nav-height) z-40 bg-background/95 backdrop-blur-sm py-3 mb-7 flex items-center justify-between gap-4 flex-wrap">
         <TierFilter active={tier} onChange={setTier} />
         <SortMenu value={sort} onChange={setSort} />
       </div>
@@ -127,7 +136,7 @@ export default function FleetPage() {
       {loading ? (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {Array.from({ length: 6 }).map((_, i) => (
-            <div key={i} className="rounded-xl bg-muted animate-pulse aspect-[4/3]" />
+            <div key={i} className="rounded-xl bg-muted animate-pulse aspect-4/3" />
           ))}
         </div>
       ) : total === 0 ? (
@@ -195,5 +204,13 @@ export default function FleetPage() {
         </>
       )}
     </div>
+  );
+}
+
+export default function FleetPage() {
+  return (
+    <Suspense>
+      <FleetPageInner />
+    </Suspense>
   );
 }
