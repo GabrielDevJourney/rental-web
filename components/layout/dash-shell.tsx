@@ -27,14 +27,14 @@ export function DashShell({ children, title, action, maxWidth = 1080 }: DashShel
 
       {/* Mobile sheet sidebar */}
       <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
-        <SheetContent side="left" className="p-0 w-[var(--sidebar-width)]">
+        <SheetContent side="left" className="p-0 w-(--sidebar-width)">
           <DashSidebar />
         </SheetContent>
       </Sheet>
 
       <main className="flex-1 min-w-0 overflow-x-hidden">
         {/* Mobile top bar */}
-        <div className="md:hidden flex items-center gap-3 px-4 py-3 border-b border-border sticky top-0 bg-background z-[50]">
+        <div className="md:hidden flex items-center gap-3 px-4 py-3 border-b border-border sticky top-0 bg-background z-50">
           <button
             aria-label="Open sidebar"
             onClick={() => setMobileOpen(true)}

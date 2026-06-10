@@ -3,7 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { Wallet, Car, Shield, Calendar, Settings } from "lucide-react";
-import { buttonVariants, Button } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
 import { DashShell } from "@/components/layout/dash-shell";
 import { TransactionRow } from "@/components/layout/transaction-row";
 import { useApp } from "@/lib/context";

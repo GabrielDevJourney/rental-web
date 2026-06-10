@@ -24,11 +24,11 @@ export function VehicleCard({ car, className }: VehicleCardProps) {
       >
         {/* Header */}
         <div className="px-6 pt-6 pb-5">
-          <span className="text-[10px] uppercase tracking-[0.14em] font-sans text-muted-foreground">
+          <span className="text-[12px] uppercase tracking-wider font-sans font-medium text-muted-foreground">
             {car.tier}
           </span>
 
-          <h3 className="mt-2.5 text-2xl font-serif font-normal leading-tight">
+          <h3 className="mt-2.5 text-2xl font-serif font-normal">
             {car.brand} {car.model}
           </h3>
 
@@ -36,7 +36,7 @@ export function VehicleCard({ car, className }: VehicleCardProps) {
             <p className="mt-1 text-sm text-muted-foreground font-sans">{car.variant}</p>
           )}
 
-          <p className="mt-3.5 text-xs text-muted-foreground font-sans tracking-wide">
+          <p className="mt-4 text-xs font-medium text-muted-foreground font-sans tracking-wide">
             {car.engine.split(" ")[0]}&nbsp;&nbsp;·&nbsp;&nbsp;{car.power}{" "}
             HP&nbsp;&nbsp;·&nbsp;&nbsp;{car.accel}s 0–100
           </p>
@@ -76,7 +76,7 @@ export function VehicleCard({ car, className }: VehicleCardProps) {
           {isRented ? (
             <span className="text-xs text-muted-foreground font-sans">Currently rented</span>
           ) : (
-            <span className="text-base font-semibold font-sans">
+            <span className="text-base font-medium font-sans">
               €{car.eur}&nbsp;
               <span className="text-xs font-normal text-muted-foreground">/ day</span>
             </span>
