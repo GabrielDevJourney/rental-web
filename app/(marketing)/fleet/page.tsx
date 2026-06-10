@@ -2,12 +2,19 @@
 
 import { useState, useEffect, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
-import Link from "next/link";
 import { ChevronLeft, ChevronRight, SlidersHorizontal, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import {
+  Breadcrumb,
+  BreadcrumbList,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbSeparator,
+  BreadcrumbPage,
+} from "@/components/primitives/breadcrumb";
 import { VehicleCard } from "@/components/layout/vehicle-card";
 import { TierFilter } from "@/components/fleet/tier-filter";
-import { EmptyState } from "@/components/ui/empty-state";
+import { EmptyState } from "@/components/primitives/empty-state";
 import { FLEET } from "@/lib/data";
 import { cn } from "@/lib/utils";
 import type { Tier } from "@/types";
@@ -107,13 +114,17 @@ function FleetPageInner() {
   return (
     <div className="max-w-300 mx-auto px-6 md:px-8 pt-9 pb-20">
       {/* Breadcrumb */}
-      <div className="flex items-center gap-1.5 text-xs text-muted-foreground mb-5">
-        <Link href="/" className="hover:text-foreground transition-colors">
-          Home
-        </Link>
-        <span>/</span>
-        <span className="text-foreground">Fleet</span>
-      </div>
+      <Breadcrumb className="mb-5">
+        <BreadcrumbList>
+          <BreadcrumbItem>
+            <BreadcrumbLink href="/">Home</BreadcrumbLink>
+          </BreadcrumbItem>
+          <BreadcrumbSeparator />
+          <BreadcrumbItem>
+            <BreadcrumbPage>Fleet</BreadcrumbPage>
+          </BreadcrumbItem>
+        </BreadcrumbList>
+      </Breadcrumb>
 
       <div className="mb-7">
         <p className="text-sm text-muted-foreground mt-2">

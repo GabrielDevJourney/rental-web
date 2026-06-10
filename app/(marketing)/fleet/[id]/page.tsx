@@ -2,8 +2,8 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
 import { ChevronLeft, Zap, Gauge, Clock, Users, Fuel, GitFork, MapPin } from "lucide-react";
-import { TierBadge } from "@/components/ui/tier-badge";
-import { StatusChip } from "@/components/ui/status-chip";
+import { TierBadge } from "@/components/primitives/tier-badge";
+import { StatusChip } from "@/components/primitives/status-chip";
 import { BookingWidget } from "@/components/fleet/booking-widget";
 import { FLEET, carById } from "@/lib/data";
 
@@ -16,7 +16,7 @@ export default function VehicleDetailPage({ params }: { params: { id: string } }
   if (!car) notFound();
 
   return (
-    <div className="max-w-[1200px] mx-auto px-6 md:px-8 pt-7 pb-20">
+    <div className="max-w-300 mx-auto px-6 md:px-8 pt-7 pb-20">
       <Link
         href="/fleet"
         className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors mb-6"
@@ -36,7 +36,7 @@ export default function VehicleDetailPage({ params }: { params: { id: string } }
           <h1 className="font-serif text-display-lg leading-tight">
             {car.brand} {car.model} <span className="text-muted-foreground/60">{car.variant}</span>
           </h1>
-          <p className="text-lg text-muted-foreground mt-3 max-w-[520px] leading-relaxed">
+          <p className="text-lg text-muted-foreground mt-3 max-w-130 leading-relaxed">
             {car.blurb}
           </p>
 
@@ -100,7 +100,7 @@ export default function VehicleDetailPage({ params }: { params: { id: string } }
           </div>
 
           {/* Description */}
-          <div className="mt-8 max-w-[560px]">
+          <div className="mt-8 max-w-140">
             <h2 className="text-base font-semibold mb-3">About this car</h2>
             <p className="text-sm text-muted-foreground leading-relaxed">{car.desc}</p>
           </div>
