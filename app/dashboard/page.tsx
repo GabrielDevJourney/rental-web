@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { Wallet, Car, Shield, Calendar, Settings, ArrowRight } from "lucide-react";
+import { Wallet, Car, Shield, Calendar, Settings } from "lucide-react";
 import { buttonVariants, Button } from "@/components/ui/button";
 import { DashShell } from "@/components/layout/dash-shell";
 import { TransactionRow } from "@/components/layout/transaction-row";
@@ -65,7 +65,7 @@ export default function DashboardPage() {
       {/* Active rental */}
       {active && activeCar ? (
         <div className="bg-primary text-primary-foreground rounded-xl p-6 mb-6 flex gap-5 items-center flex-wrap shadow-[0_4px_20px_rgba(0,0,0,0.14)]">
-          <div className="w-36 flex-none rounded-lg overflow-hidden aspect-[16/10] bg-white/5">
+          <div className="w-36 flex-none rounded-lg overflow-hidden aspect-16/10 bg-white/5">
             {activeCar.img ? (
               <Image
                 src={activeCar.img}
@@ -80,7 +80,7 @@ export default function DashboardPage() {
               </div>
             )}
           </div>
-          <div className="flex-1 min-w-[180px]">
+          <div className="flex-1 min-w-45">
             <div className="flex items-center gap-2 mb-1.5">
               <span className="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 h-6 rounded-full bg-green-500/20 text-green-300">
                 <span className="size-1.5 rounded-full bg-green-400" />
@@ -103,7 +103,7 @@ export default function DashboardPage() {
               Days remaining
             </div>
             <button
-              onClick={() => cancelRental(active.id, active.credits)}
+              onClick={() => cancelRental(active.id, active.eur)}
               className="text-xs text-primary-foreground/70 hover:text-primary-foreground transition-colors mt-3 block ml-auto"
             >
               Cancel rental
@@ -118,7 +118,6 @@ export default function DashboardPage() {
           </div>
           <Link href="/fleet" className={cn(buttonVariants({ size: "sm" }))}>
             Browse Fleet
-            <ArrowRight className="size-3.5 ml-1.5" />
           </Link>
         </div>
       )}
@@ -129,9 +128,9 @@ export default function DashboardPage() {
           {
             label: "Wallet balance",
             icon: Wallet,
-            primary: balance.toLocaleString(),
-            sub: `≈ €${Math.round(balance * 0.75).toLocaleString()}`,
-            link: { href: "/dashboard/wallet", label: "Add credits" },
+            primary: `€${balance.toLocaleString()}`,
+            sub: "available balance",
+            link: { href: "/dashboard/wallet", label: "Add funds" },
             isPrimary: true,
           },
           {
@@ -155,12 +154,12 @@ export default function DashboardPage() {
           <div
             key={label}
             className={cn(
-              "bg-card rounded-xl border p-5 flex flex-col gap-2 min-h-[140px] justify-between",
+              "bg-card rounded-xl border p-5 flex flex-col gap-2 min-h-35 justify-between",
               isPrimary ? "border-foreground/20 ring-1 ring-foreground/5" : "border-border",
             )}
           >
             <div className="flex items-center justify-between">
-              <span className="text-[10px] font-semibold tracking-[0.1em] uppercase text-muted-foreground">
+              <span className="text-[10px] font-semibold tracking-widest uppercase text-muted-foreground">
                 {label}
               </span>
               <Icon className="size-4 text-muted-foreground" strokeWidth={1.5} />
@@ -177,16 +176,18 @@ export default function DashboardPage() {
               <div className="text-xs text-muted-foreground mt-1.5">{sub}</div>
             </div>
             {isPrimary ? (
-              <Link href={link.href} className={cn(buttonVariants({ size: "sm", variant: "outline" }), "w-fit")}>
+              <Link
+                href={link.href}
+                className={cn(buttonVariants({ size: "sm", variant: "outline" }), "w-fit")}
+              >
                 {link.label}
-                <ArrowRight className="size-3.5 ml-1" />
               </Link>
             ) : (
               <Link
                 href={link.href}
                 className="text-xs font-semibold text-foreground hover:text-muted-foreground transition-colors"
               >
-                {link.label} →
+                {link.label}
               </Link>
             )}
           </div>
@@ -194,12 +195,12 @@ export default function DashboardPage() {
       </div>
 
       {/* Quick actions */}
-      <h2 className="text-base font-semibold mb-4">Quick actions</h2>
+      <h2 className="text-base font-medium mb-4">Quick actions</h2>
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8">
         <QuickAction icon={Car} title="Book a car" sub="Browse the fleet" href="/fleet" />
         <QuickAction
           icon={Wallet}
-          title="Add credits"
+          title="Add funds"
           sub="Top up your wallet"
           href="/dashboard/wallet"
         />

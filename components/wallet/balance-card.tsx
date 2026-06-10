@@ -11,8 +11,6 @@ interface BalanceCardProps {
 }
 
 export function BalanceCard({ balance, onAddCredits, className }: BalanceCardProps) {
-  const eur = Math.round(balance * 0.75);
-
   return (
     <div
       className={cn(
@@ -25,17 +23,15 @@ export function BalanceCard({ balance, onAddCredits, className }: BalanceCardPro
         Your balance
       </p>
       <p className="font-mono tabular-nums leading-none text-[clamp(56px,9vw,88px)] font-semibold text-primary-foreground">
-        {balance.toLocaleString()}
+        €{balance.toLocaleString()}
       </p>
-      <p className="text-lg font-medium text-primary-foreground/50 mt-1">credits</p>
-      <p className="font-mono text-sm text-primary-foreground/40 mt-1">≈ €{eur.toLocaleString()}</p>
       <div className="mt-6">
         <Button
           onClick={onAddCredits}
           className="bg-primary-foreground text-primary hover:bg-primary-foreground/90 w-48 h-11 font-semibold"
         >
           <Plus className="size-4 mr-2" />
-          Add credits
+          Add funds
         </Button>
       </div>
     </div>

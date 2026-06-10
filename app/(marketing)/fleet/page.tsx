@@ -12,8 +12,8 @@ import { cn } from "@/lib/utils";
 import type { Tier } from "@/types";
 
 const SORTS = [
-  { value: "credits-asc", label: "Credits: low to high" },
-  { value: "credits-desc", label: "Credits: high to low" },
+  { value: "price-asc", label: "Price: low to high" },
+  { value: "price-desc", label: "Price: high to low" },
   { value: "power-desc", label: "Power: high to low" },
   { value: "year-desc", label: "Newest first" },
 ] as const;
@@ -68,7 +68,7 @@ function SortMenu({ value, onChange }: { value: SortKey; onChange: (v: SortKey) 
 
 export default function FleetPage() {
   const [tier, setTier] = useState<Tier | "ALL">("ALL");
-  const [sort, setSort] = useState<SortKey>("credits-asc");
+  const [sort, setSort] = useState<SortKey>("price-asc");
   const [page, setPage] = useState(1);
   const [loading, setLoading] = useState(false);
 
@@ -84,8 +84,8 @@ export default function FleetPage() {
 
   let cars = FLEET.filter((c) => tier === "ALL" || c.tier === tier);
   cars = [...cars].sort((a, b) => {
-    if (sort === "credits-asc") return a.credits - b.credits;
-    if (sort === "credits-desc") return b.credits - a.credits;
+    if (sort === "price-asc") return a.eur - b.eur;
+    if (sort === "price-desc") return b.eur - a.eur;
     if (sort === "power-desc") return b.power - a.power;
     if (sort === "year-desc") return b.year - a.year;
     return 0;
@@ -107,13 +107,12 @@ export default function FleetPage() {
       </div>
 
       <div className="mb-7">
-        <h1 className="text-display-lg font-semibold leading-tight">The Fleet</h1>
         <p className="text-sm text-muted-foreground mt-2">
-          <span className="font-mono font-semibold text-foreground">{total}</span> cars available
+          <span className="font-mono font-medium text-foreground">{total}</span> cars available
           {tier !== "ALL" && (
             <>
               {" "}
-              in <span className="font-semibold text-foreground">{tier}</span>
+              in <span className="font-medium text-foreground">{tier}</span>
             </>
           )}
         </p>

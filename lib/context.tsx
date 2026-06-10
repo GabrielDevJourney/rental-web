@@ -16,7 +16,7 @@ interface AppState {
 type AppAction =
   | { type: "LOGIN" }
   | { type: "LOGOUT" }
-  | { type: "ADD_CREDITS"; amount: number }
+  | { type: "ADD_FUNDS"; amount: number }
   | { type: "CANCEL_RENTAL"; rentalId: string; refund: number }
   | { type: "UPDATE_USER"; patch: Partial<User> };
 
@@ -34,7 +34,7 @@ function reducer(state: AppState, action: AppAction): AppState {
       return { ...state, isLoggedIn: true };
     case "LOGOUT":
       return { ...state, isLoggedIn: false };
-    case "ADD_CREDITS": {
+    case "ADD_FUNDS": {
       const newTx: Transaction = {
         id: `t${Date.now()}`,
         type: "DEPOSIT",
@@ -85,7 +85,7 @@ function reducer(state: AppState, action: AppAction): AppState {
 interface AppContextValue extends AppState {
   login: () => void;
   logout: () => void;
-  addCredits: (amount: number) => void;
+  addFunds: (amount: number) => void;
   cancelRental: (rentalId: string, refund: number) => void;
   updateUser: (patch: Partial<User>) => void;
 }
@@ -98,14 +98,14 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const login = () => dispatch({ type: "LOGIN" });
   const logout = () => dispatch({ type: "LOGOUT" });
 
-  const addCredits = (amount: number) => {
-    dispatch({ type: "ADD_CREDITS", amount });
-    toast.success(`${amount.toLocaleString()} credits added`);
+  const addFunds = (amount: number) => {
+    dispatch({ type: "ADD_FUNDS", amount });
+    toast.success(`€${amount.toLocaleString()} added to your balance`);
   };
 
   const cancelRental = (rentalId: string, refund: number) => {
     dispatch({ type: "CANCEL_RENTAL", rentalId, refund });
-    toast.success(`Rental cancelled — ${refund.toLocaleString()} credits refunded`);
+    toast.success(`Rental cancelled — €${refund.toLocaleString()} refunded`);
   };
 
   const updateUser = (patch: Partial<User>) => {
@@ -114,7 +114,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   };
 
   return (
-    <AppContext.Provider value={{ ...state, login, logout, addCredits, cancelRental, updateUser }}>
+    <AppContext.Provider value={{ ...state, login, logout, addFunds, cancelRental, updateUser }}>
       {children}
     </AppContext.Provider>
   );

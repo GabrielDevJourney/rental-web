@@ -10,21 +10,8 @@ import type {
   Stat,
 } from "@/types";
 
-const IMG = (id: string, w = 1200) =>
+const _IMG = (id: string, w = 1200) =>
   `https://images.unsplash.com/photo-${id}?w=${w}&q=80&auto=format&fit=crop`;
-
-const PHOTOS = {
-  flagship: IMG("1742599968125-a790a680a605", 1600),
-  stripe: IMG("1751336620095-a372abf59eac", 1600),
-  a: IMG("1494976388531-d1058494cdd8"),
-  b: IMG("1503376780353-7e6692767b70"),
-  c: IMG("1555215695-3004980ad54e"),
-  d: IMG("1583121274602-3e2820c69888"),
-  e: IMG("1544636331-e26879cd4d9b"),
-  f: IMG("1568605117036-5fe5e7bab0b7"),
-  g: IMG("1606664515524-ed2f786a0bd6"),
-  h: IMG("1502877338535-766e1452684a"),
-};
 
 export const FLEET: Vehicle[] = [
   {
@@ -42,10 +29,9 @@ export const FLEET: Vehicle[] = [
     gearbox: "7-speed PDK",
     seats: 2,
     fuel: "Petrol",
-    credits: 250,
     eur: 180,
     status: "AVAILABLE",
-    img: PHOTOS.stripe,
+    img: "/porsche.jpg",
     loc: "Lisbon Central",
     blurb: "A naturally-aspirated scalpel. Track-bred, road-legal, utterly precise.",
     desc: "The 911 GT3 is the purest expression of the rear-engined icon — a 9,000 rpm flat-six, a manual-feel PDK, and aerodynamics lifted straight from the racetrack. Every surface is functional, every input immediate.",
@@ -70,10 +56,9 @@ export const FLEET: Vehicle[] = [
     gearbox: "9-speed AMG",
     seats: 2,
     fuel: "Petrol",
-    credits: 280,
     eur: 205,
     status: "AVAILABLE",
-    img: PHOTOS.flagship,
+    img: "/porsche.jpg",
     loc: "Porto Marina",
     blurb: "The open-top thrill. Hand-built V8, unmatched presence.",
     desc: "Hand-assembled in Affalterbach, the AMG GT pairs a thunderous biturbo V8 with a long-hood silhouette that turns every arrival into an event. Composed on the autobahn, savage on demand.",
@@ -98,10 +83,9 @@ export const FLEET: Vehicle[] = [
     gearbox: "8-speed DCT",
     seats: 2,
     fuel: "Hybrid",
-    credits: 520,
     eur: 390,
     status: "AVAILABLE",
-    img: PHOTOS.d,
+    img: "/porsche.jpg",
     loc: "Lisbon Central",
     blurb: "Hybrid V6 brilliance. The future, wearing a prancing horse.",
     desc: "Ferrari's 296 GTB reinvents the mid-engine recipe with an 819 hp plug-in hybrid powertrain. Silent on electric pull-away, operatic at the redline — two cars in one impossibly compact body.",
@@ -126,10 +110,9 @@ export const FLEET: Vehicle[] = [
     gearbox: "7-speed DCT",
     seats: 2,
     fuel: "Petrol",
-    credits: 540,
     eur: 405,
     status: "RENTED",
-    img: PHOTOS.c,
+    img: "/porsche.jpg",
     loc: "Faro Coast",
     blurb: "The last great V10. Theatre at every ignition.",
     desc: "A high-revving 5.2-litre V10 with no turbos, no hybrids, no apologies. The Huracán EVO is a celebration of internal combustion at its most dramatic.",
@@ -154,10 +137,9 @@ export const FLEET: Vehicle[] = [
     gearbox: "8-speed M",
     seats: 4,
     fuel: "Petrol",
-    credits: 190,
     eur: 140,
     status: "AVAILABLE",
-    img: PHOTOS.e,
+    img: "/porsche.jpg",
     loc: "Porto Marina",
     blurb: "The everyday weapon. Four seats, zero compromise.",
     desc: "xDrive traction, a twin-turbo straight-six and genuine usability make the M4 Competition the rare supercar substitute you can drive every single day.",
@@ -182,10 +164,9 @@ export const FLEET: Vehicle[] = [
     gearbox: "8-speed tiptronic",
     seats: 5,
     fuel: "Mild Hybrid",
-    credits: 210,
     eur: 155,
     status: "AVAILABLE",
-    img: PHOTOS.a,
+    img: "/porsche.jpg",
     loc: "Lisbon Central",
     blurb: "A supercar that swallows the family. And their luggage.",
     desc: "The RS6 Avant is the ultimate sleeper — 621 hp of biturbo V8 wrapped in an estate body that hauls five adults and everything they own at indecent speed.",
@@ -210,10 +191,9 @@ export const FLEET: Vehicle[] = [
     gearbox: "2-speed",
     seats: 4,
     fuel: "Electric",
-    credits: 230,
     eur: 170,
     status: "AVAILABLE",
-    img: PHOTOS.f,
+    img: "/porsche.jpg",
     loc: "Porto Marina",
     blurb: "Silent violence. The electric Porsche that rewrote the rules.",
     desc: "800-volt architecture, launch control that pins you to the seat, and a 2.6-second sprint — all in eerie silence. The Taycan Turbo S proves electric can be visceral.",
@@ -238,10 +218,9 @@ export const FLEET: Vehicle[] = [
     gearbox: "7-speed DCT",
     seats: 2,
     fuel: "Petrol",
-    credits: 560,
     eur: 420,
     status: "MAINTENANCE",
-    img: PHOTOS.g,
+    img: "/porsche.jpg",
     loc: "Faro Coast",
     blurb: "Carbon monocoque. Dihedral doors. Pure obsession.",
     desc: "Built around a featherweight carbon tub, the 720S delivers an almost alien blend of speed and ride quality. Few cars feel this fast while staying this composed.",
@@ -266,10 +245,9 @@ export const FLEET: Vehicle[] = [
     gearbox: "9G-TRONIC",
     seats: 5,
     fuel: "Mild Hybrid",
-    credits: 90,
     eur: 68,
     status: "AVAILABLE",
-    img: PHOTOS.h,
+    img: "/porsche.jpg",
     loc: "Lisbon Central",
     blurb: "Effortless executive comfort for the long road.",
     desc: "The E-Class is the quiet professional — a serene cabin, a superscreen dashboard and the kind of refinement that makes 600 km feel like 60.",
@@ -294,10 +272,9 @@ export const FLEET: Vehicle[] = [
     gearbox: "7-speed S tronic",
     seats: 5,
     fuel: "Mild Hybrid",
-    credits: 85,
     eur: 64,
     status: "AVAILABLE",
-    img: null,
+    img: "/porsche.jpg",
     loc: "Porto Marina",
     blurb: "Understated precision. The thinking driver's saloon.",
     desc: "Restrained, beautifully built and quietly quick, the A6 is the sensible luxury choice — virtual cockpit, matrix LEDs and a cabin hushed to a whisper.",
@@ -322,10 +299,9 @@ export const FLEET: Vehicle[] = [
     gearbox: "6-speed auto",
     seats: 4,
     fuel: "Hybrid",
-    credits: 200,
     eur: 150,
     status: "AVAILABLE",
-    img: null,
+    img: "/porsche.jpg",
     loc: "Faro Coast",
     blurb: "A concept car you can actually rent. Doors that swing skyward.",
     desc: "The i8 still looks a decade ahead — laser headlights, a carbon structure and scissor doors wrapped around an efficient hybrid heart.",
@@ -350,10 +326,9 @@ export const FLEET: Vehicle[] = [
     gearbox: "8-speed auto",
     seats: 5,
     fuel: "Mild Hybrid",
-    credits: 130,
     eur: 98,
     status: "RENTED",
-    img: null,
+    img: "/porsche.jpg",
     loc: "Lisbon Central",
     blurb: "Command the road. Conquer everything off it.",
     desc: "The Range Rover Sport blends a magic-carpet ride with genuine ability — equally at home outside the opera or halfway up a mountain.",
@@ -378,10 +353,9 @@ export const FLEET: Vehicle[] = [
     gearbox: "8-speed auto",
     seats: 2,
     fuel: "Petrol",
-    credits: 420,
     eur: 315,
     status: "AVAILABLE",
-    img: null,
+    img: "/porsche.jpg",
     loc: "Porto Marina",
     blurb: "British muscle, tailored like a Savile Row suit.",
     desc: "The Vantage is the hunter of the Aston range — a snarling AMG-sourced V8, a hand-trimmed cabin and proportions that look fast standing still.",
@@ -406,10 +380,9 @@ export const FLEET: Vehicle[] = [
     gearbox: "8-speed DCT",
     seats: 4,
     fuel: "Petrol",
-    credits: 600,
     eur: 450,
     status: "AVAILABLE",
-    img: null,
+    img: "/porsche.jpg",
     loc: "Lisbon Central",
     blurb: "A grand tourer with no equal. Crafted, not manufactured.",
     desc: "The Continental GT is the definitive grand tourer — a 6.0-litre W12, a rotating display dashboard and a level of hand-craftsmanship measured in hours per stitch.",
@@ -509,7 +482,6 @@ export const INITIAL_RENTALS: Rental[] = [
     start: "Jun 6, 2026",
     end: "Jun 11, 2026",
     days: 5,
-    credits: 1250,
     eur: 900,
     loc: "Lisbon Central",
   },
@@ -520,7 +492,6 @@ export const INITIAL_RENTALS: Rental[] = [
     start: "May 16, 2026",
     end: "May 18, 2026",
     days: 2,
-    credits: 560,
     eur: 410,
     loc: "Porto Marina",
   },
@@ -531,7 +502,6 @@ export const INITIAL_RENTALS: Rental[] = [
     start: "Apr 24, 2026",
     end: "Apr 28, 2026",
     days: 4,
-    credits: 840,
     eur: 620,
     loc: "Lisbon Central",
   },
@@ -542,7 +512,6 @@ export const INITIAL_RENTALS: Rental[] = [
     start: "May 22, 2026",
     end: "May 25, 2026",
     days: 3,
-    credits: 570,
     eur: 420,
     loc: "Porto Marina",
   },
@@ -553,7 +522,6 @@ export const INITIAL_RENTALS: Rental[] = [
     start: "Mar 30, 2026",
     end: "Apr 2, 2026",
     days: 3,
-    credits: 690,
     eur: 510,
     loc: "Faro Coast",
   },
@@ -572,7 +540,7 @@ export const TESTIMONIALS: Testimonial[] = [
     loc: "Lisbon",
     rating: 5,
     quote:
-      "Credits make it effortless. No re-entering cards, no hidden fees. I deposited once and just drive whatever I want.",
+      "The wallet makes it effortless. No re-entering cards, no hidden fees. I topped up once and just drive whatever I want.",
   },
   {
     name: "Anton Keller",
@@ -593,7 +561,7 @@ export const TESTIMONIALS: Testimonial[] = [
     loc: "Porto",
     rating: 5,
     quote:
-      "Transparent pricing in credits and euros side by side. No surprises. The app is genuinely a pleasure to use.",
+      "Transparent pricing, every time. No surprises, no small print. The app is genuinely a pleasure to use.",
   },
 ];
 
@@ -601,7 +569,7 @@ export const STEPS: Step[] = [
   {
     icon: "Compass",
     title: "Browse the fleet",
-    desc: "From DAILY commuters to EXCLUSIVE track cars — every key, verified.",
+    desc: "From DAILY commuters to EXCLUSIVE track cars, every key, verified.",
   },
   {
     icon: "Car",
@@ -611,7 +579,7 @@ export const STEPS: Step[] = [
   {
     icon: "Calendar",
     title: "Set your dates",
-    desc: "Pick duration and pickup point. See credits and euros instantly.",
+    desc: "Pick duration and pickup point. See the price instantly.",
   },
   {
     icon: "SlidersHorizontal",
@@ -620,7 +588,7 @@ export const STEPS: Step[] = [
   },
   {
     icon: "Shield",
-    title: "Confirm in credits",
+    title: "Confirm & pay",
     desc: "One balance, one tap. No card forms, ever.",
   },
   { icon: "Key", title: "Pick up & drive", desc: "Collect your car and the road is yours." },
@@ -629,7 +597,7 @@ export const STEPS: Step[] = [
 export const FEATURES: Feature[] = [
   {
     icon: "Wallet",
-    title: "Credits, not complexity",
+    title: "Effortless payments",
     desc: "Deposit once, rent freely. Never re-enter card details — your balance does the work.",
   },
   {
@@ -640,7 +608,7 @@ export const FEATURES: Feature[] = [
   {
     icon: "Tag",
     title: "Transparent pricing",
-    desc: "Credits per day with the euro equivalent, side by side. No hidden fees, ever.",
+    desc: "Price per day in euros, clear and upfront. No hidden fees, ever.",
   },
 ];
 
@@ -725,3 +693,6 @@ export const MOCK_USER: User = {
 export function carById(id: string): Vehicle | undefined {
   return FLEET.find((c) => c.id === id);
 }
+
+export const FEATURED_IDS = ["amggt", "f296", "taycan"];
+export const FEATURED = FEATURED_IDS.map((id) => carById(id)!);

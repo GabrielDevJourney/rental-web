@@ -32,7 +32,6 @@ function AddVehicleSheet({
     model: "",
     tier: "SPORT" as Tier,
     power: "",
-    credits: "",
     eur: "",
   });
   const set = (k: string) => (e: React.ChangeEvent<HTMLInputElement>) =>
@@ -80,7 +79,7 @@ function AddVehicleSheet({
               ))}
             </div>
           </div>
-          <div className="grid grid-cols-3 gap-3">
+          <div className="grid grid-cols-2 gap-3">
             <div>
               <Label className="text-xs font-semibold tracking-[0.06em] uppercase mb-2 block">
                 Power (HP)
@@ -89,18 +88,7 @@ function AddVehicleSheet({
             </div>
             <div>
               <Label className="text-xs font-semibold tracking-[0.06em] uppercase mb-2 block">
-                Credits/day
-              </Label>
-              <Input
-                type="number"
-                value={form.credits}
-                onChange={set("credits")}
-                placeholder="250"
-              />
-            </div>
-            <div>
-              <Label className="text-xs font-semibold tracking-[0.06em] uppercase mb-2 block">
-                €/day
+                Price / day (€)
               </Label>
               <Input type="number" value={form.eur} onChange={set("eur")} placeholder="180" />
             </div>
@@ -111,7 +99,6 @@ function AddVehicleSheet({
               onAdd({
                 ...form,
                 power: form.power ? parseInt(form.power, 10) : undefined,
-                credits: form.credits ? parseInt(form.credits, 10) : undefined,
                 eur: form.eur ? parseInt(form.eur, 10) : undefined,
               });
               onOpenChange(false);
@@ -143,7 +130,7 @@ export default function AdminFleetPage() {
   const [fleet, setFleet] = useState<Vehicle[]>(FLEET);
   const [sheetOpen, setSheetOpen] = useState(false);
 
-  const cols = "52px 1.6fr 1fr 1.1fr 0.9fr 0.9fr 1fr";
+  const cols = "52px 1.6fr 1fr 1.1fr 1fr 1fr";
 
   return (
     <DashShell
@@ -172,7 +159,6 @@ export default function AdminFleetPage() {
           <Th>Tier</Th>
           <Th>Status</Th>
           <Th>€/Day</Th>
-          <Th>Credits</Th>
           <Th right>Actions</Th>
         </div>
 
@@ -182,7 +168,7 @@ export default function AdminFleetPage() {
             className="grid gap-3.5 px-5 py-3 border-b border-border/60 last:border-0 items-center hover:bg-muted/30 transition-colors"
             style={{ gridTemplateColumns: cols }}
           >
-            <div className="w-12 rounded overflow-hidden aspect-[4/3] bg-muted">
+            <div className="w-12 rounded overflow-hidden aspect-4/3 bg-muted">
               {c.img ? (
                 <Image
                   src={c.img}
@@ -206,7 +192,6 @@ export default function AdminFleetPage() {
             <TierBadge tier={c.tier} />
             <StatusChip status={c.status} />
             <span className="text-sm font-semibold font-mono">€{c.eur}</span>
-            <span className="text-sm font-semibold font-mono">{c.credits}</span>
             <div className="flex items-center gap-1 justify-end">
               <button className="text-xs text-muted-foreground hover:text-foreground transition-colors px-2 py-1">
                 Edit
@@ -255,7 +240,6 @@ export default function AdminFleetPage() {
                 gearbox: "—",
                 seats: 2,
                 fuel: "Petrol",
-                credits: parseInt(String(f.credits ?? 0), 10) || 0,
                 eur: parseInt(String(f.eur ?? 0), 10) || 0,
                 status: "AVAILABLE",
                 img: null,

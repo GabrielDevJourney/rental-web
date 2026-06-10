@@ -22,7 +22,7 @@ const FILTERS: { value: TransactionType | "ALL"; label: string }[] = [
 const PER = 6;
 
 export default function WalletPage() {
-  const { balance, transactions, user, addCredits } = useApp();
+  const { balance, transactions, user, addFunds } = useApp();
   const [filter, setFilter] = useState<TransactionType | "ALL">("ALL");
   const [page, setPage] = useState(1);
   const [modalOpen, setModalOpen] = useState(false);
@@ -40,7 +40,7 @@ export default function WalletPage() {
       action={
         <Button onClick={() => setModalOpen(true)}>
           <Plus className="size-4 mr-2" />
-          Add credits
+          Add funds
         </Button>
       }
     >
@@ -106,7 +106,7 @@ export default function WalletPage() {
         open={modalOpen}
         onOpenChange={setModalOpen}
         email={user.email}
-        onDone={(amount) => addCredits(amount)}
+        onDone={(amount) => addFunds(amount)}
       />
     </DashShell>
   );

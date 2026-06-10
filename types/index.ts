@@ -20,7 +20,6 @@ export interface Vehicle {
   gearbox: string;
   seats: number;
   fuel: string;
-  credits: number;
   eur: number;
   status: VehicleStatus;
   img: string | null;
@@ -37,7 +36,6 @@ export interface Rental {
   start: string;
   end: string;
   days: number;
-  credits: number;
   eur: number;
   loc: string;
 }

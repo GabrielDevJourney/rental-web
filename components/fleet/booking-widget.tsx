@@ -28,7 +28,6 @@ export function BookingWidget({ car }: BookingWidgetProps) {
     1,
     Math.ceil((new Date(endDate).getTime() - new Date(startDate).getTime()) / 86400000),
   );
-  const totalCredits = car.credits * days;
   const totalEur = car.eur * days;
 
   const handleBook = () => {
@@ -95,17 +94,13 @@ export function BookingWidget({ car }: BookingWidgetProps) {
 
       {/* Price summary */}
       <div className="border-t border-border pt-4 mb-5">
-        <div key={totalCredits} className="transition-all duration-200 ease-out">
+        <div key={totalEur} className="transition-all duration-200 ease-out">
           <p className="text-3xl font-semibold font-mono tabular-nums">
-            {totalCredits.toLocaleString()}
-            <span className="text-base font-normal text-muted-foreground ml-1">credits</span>
+            €{totalEur.toLocaleString()}
           </p>
-          <div className="flex items-center justify-between mt-2 text-xs font-mono text-muted-foreground">
-            <span>
-              {car.credits} cr × {days} {days === 1 ? "day" : "days"}
-            </span>
-            <span>≈ €{totalEur.toLocaleString()}</span>
-          </div>
+          <p className="mt-2 text-xs font-mono text-muted-foreground">
+            €{car.eur} / day × {days} {days === 1 ? "day" : "days"}
+          </p>
         </div>
       </div>
 

@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ChevronDown, ChevronUp, Car, ArrowRight } from "lucide-react";
+import { ChevronDown, ChevronUp, Car } from "lucide-react";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { DashShell } from "@/components/layout/dash-shell";
 
@@ -30,7 +30,7 @@ function RentalCard({ r }: { r: Rental }) {
   return (
     <div className="bg-card rounded-xl border border-border p-5 mb-3">
       <div className="flex gap-5 items-center flex-wrap">
-        <div className="w-[110px] flex-none rounded-lg overflow-hidden aspect-[16/10] bg-muted">
+        <div className="w-[110px] flex-none rounded-lg overflow-hidden aspect-16/10 bg-muted">
           {car.img ? (
             <Image
               src={car.img}
@@ -45,7 +45,7 @@ function RentalCard({ r }: { r: Rental }) {
             </div>
           )}
         </div>
-        <div className="flex-1 min-w-[180px]">
+        <div className="flex-1 min-w-45">
           <div className="flex items-center justify-between mb-1.5 gap-3 flex-wrap">
             <h3 className="text-sm font-semibold">
               {car.brand} {car.model}{" "}
@@ -64,7 +64,7 @@ function RentalCard({ r }: { r: Rental }) {
             {r.start} – {r.end} · {r.days} days
           </p>
           <p className="text-xs font-mono text-muted-foreground mt-0.5">
-            {r.credits.toLocaleString()} credits · €{r.eur.toLocaleString()}
+            €{r.eur.toLocaleString()}
           </p>
         </div>
         <div className="flex items-center gap-2">
@@ -72,7 +72,7 @@ function RentalCard({ r }: { r: Rental }) {
             <Button
               variant="destructive"
               size="sm"
-              onClick={() => cancelRental(r.id, r.credits)}
+              onClick={() => cancelRental(r.id, r.eur)}
               className="text-xs h-8"
             >
               Cancel
@@ -93,14 +93,10 @@ function RentalCard({ r }: { r: Rental }) {
           {[
             { label: "Pickup location", value: r.loc },
             { label: "Return date", value: r.end, mono: true },
-            {
-              label: "Credits debited",
-              value: `${r.credits.toLocaleString()} credits`,
-              mono: true,
-            },
+            { label: "Amount charged", value: `€${r.eur.toLocaleString()}`, mono: true },
           ].map(({ label, value, mono }) => (
             <div key={label}>
-              <p className="text-[10px] font-semibold tracking-[0.1em] uppercase text-muted-foreground mb-1">
+              <p className="text-[10px] font-semibold tracking-widest uppercase text-muted-foreground mb-1">
                 {label}
               </p>
               <p className={cn("text-sm font-medium text-foreground", mono && "font-mono")}>
@@ -156,7 +152,6 @@ export default function RentalsPage() {
             tab === "ACTIVE" ? (
               <Link href="/fleet" className={buttonVariants()}>
                 Browse Fleet
-                <ArrowRight className="size-3.5 ml-1.5" />
               </Link>
             ) : undefined
           }

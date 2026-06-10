@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { ArrowRight, Check } from "lucide-react";
+import { Check } from "lucide-react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { OTPInput } from "@/components/ui/otp-input";
@@ -68,10 +68,10 @@ export function DepositModal({ open, onOpenChange, email, onDone }: DepositModal
         {step === 1 && (
           <div>
             <DialogHeader>
-              <DialogTitle className="text-xl font-semibold">Add credits to wallet</DialogTitle>
+              <DialogTitle className="text-xl font-semibold">Add funds to wallet</DialogTitle>
             </DialogHeader>
             <p className="text-sm text-muted-foreground mt-1 mb-5">
-              How many credits would you like to add?
+              How much would you like to add?
             </p>
 
             <div className="mb-2">
@@ -79,24 +79,21 @@ export function DepositModal({ open, onOpenChange, email, onDone }: DepositModal
                 Amount
               </label>
               <div className="relative">
+                <span className="absolute left-3 top-1/2 -translate-y-1/2 text-sm font-semibold text-muted-foreground pointer-events-none">
+                  €
+                </span>
                 <input
                   type="number"
                   min={50}
                   value={amountInput}
                   onChange={(e) => handleAmountChange(e.target.value)}
                   className={cn(
-                    "w-full h-11 px-3 pr-20 rounded-lg border border-input bg-background",
+                    "w-full h-11 pl-7 pr-3 rounded-lg border border-input bg-background",
                     "text-base font-semibold font-mono tabular-nums",
                     "focus:outline-none focus:ring-2 focus:ring-ring/20 focus:border-foreground",
                   )}
                 />
-                <span className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-muted-foreground pointer-events-none">
-                  credits
-                </span>
               </div>
-              <p className="text-xs font-mono text-muted-foreground mt-1.5">
-                ≈ €{(amount * 0.9).toFixed(2)}
-              </p>
             </div>
 
             <div className="flex gap-2 mt-4 mb-6 flex-wrap">
@@ -125,7 +122,6 @@ export function DepositModal({ open, onOpenChange, email, onDone }: DepositModal
               onClick={() => setStep(2)}
             >
               Continue
-              <ArrowRight className="size-4 ml-2" />
             </Button>
           </div>
         )}
@@ -180,12 +176,12 @@ export function DepositModal({ open, onOpenChange, email, onDone }: DepositModal
             <div className="size-16 rounded-full bg-muted flex items-center justify-center mx-auto mb-5">
               <Check className="size-7 text-foreground" strokeWidth={2.5} />
             </div>
-            <h2 className="text-xl font-semibold mb-1">Credits added</h2>
+            <h2 className="text-xl font-semibold mb-1">Funds added</h2>
             <p className="text-sm text-muted-foreground">
               <span className="font-semibold font-mono text-foreground">
-                {amount.toLocaleString()}
+                €{amount.toLocaleString()}
               </span>{" "}
-              credits have been added to your wallet.
+              have been added to your wallet.
             </p>
             <Button
               className="w-full h-11 font-semibold mt-6"

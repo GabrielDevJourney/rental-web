@@ -36,8 +36,7 @@ export function TransactionRow({ tx }: TransactionRowProps) {
         <p className="text-xs text-muted-foreground font-mono mt-0.5">{subtitle}</p>
       </div>
       <span className={cn("text-sm font-semibold font-mono tabular-nums", amountColor)}>
-        {isCredit ? "+" : "−"}
-        {Math.abs(tx.amount).toLocaleString()}
+        {isCredit ? "+" : "−"}€{Math.abs(tx.amount).toLocaleString()}
       </span>
     </div>
   );
