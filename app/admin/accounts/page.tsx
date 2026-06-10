@@ -2,18 +2,12 @@
 
 import { useState } from "react";
 import { Trash2 } from "lucide-react";
-import { DashShell } from "@/components/layout/dash-shell";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { Badge } from "@/components/ui/badge";
 import { ACCOUNTS } from "@/lib/data";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
-import type { Account, UserRole, AccountStatus } from "@/types";
-
-const ROLE_STYLES: Record<UserRole, string> = {
-  USER: "bg-muted text-muted-foreground border border-border",
-  MANAGER: "bg-blue-50 text-blue-700 border border-blue-200",
-  ADMIN: "bg-primary text-primary-foreground",
-};
+import type { Account, AccountStatus } from "@/types";
 
 const STATUS_STYLES: Record<AccountStatus, string> = {
   ACTIVE: "text-success",
@@ -24,7 +18,7 @@ function Th({ children, right }: { children?: React.ReactNode; right?: boolean }
   return (
     <div
       className={cn(
-        "text-[11px] font-semibold tracking-[0.07em] uppercase text-muted-foreground",
+        "text-[11px] font-medium tracking-[0.07em] uppercase text-muted-foreground",
         right && "text-right",
       )}
     >
@@ -38,16 +32,16 @@ export default function AdminAccountsPage() {
   const cols = "40px 1.3fr 1.6fr 1fr 1fr 1fr 0.8fr";
 
   return (
-    <DashShell title="Accounts" maxWidth={1080}>
+    <>
       <p className="text-sm text-muted-foreground mb-5">
-        <span className="font-mono font-semibold text-foreground">{accounts.length}</span>{" "}
+        <span className="font-medium text-foreground">{accounts.length}</span>{" "}
         registered accounts
       </p>
 
       <div className="rounded-xl border border-border overflow-hidden">
         {/* Header */}
         <div
-          className="grid gap-3.5 px-5 py-3.5 bg-muted/60 border-b border-border items-center"
+          className="grid gap-3.5 px-5 py-3.5 bg-background border-b border-border items-center"
           style={{ gridTemplateColumns: cols }}
         >
           <Th />
@@ -73,17 +67,14 @@ export default function AdminAccountsPage() {
                   .join("")}
               </AvatarFallback>
             </Avatar>
-            <p className="text-sm font-semibold truncate">{a.name}</p>
-            <p className="text-xs text-muted-foreground font-mono truncate">{a.email}</p>
+            <p className="text-sm font-medium truncate">{a.name}</p>
+            <p className="text-xs text-muted-foreground truncate">{a.email}</p>
             <div>
-              <span
-                className={cn(
-                  "text-[11px] font-semibold px-2 h-6 inline-flex items-center rounded-full",
-                  ROLE_STYLES[a.role],
-                )}
-              >
-                {a.role}
-              </span>
+              {a.role === "ADMIN" ? (
+                <Badge variant="default">{a.role}</Badge>
+              ) : (
+                <Badge variant="outline">{a.role}</Badge>
+              )}
             </div>
             <div className="flex items-center gap-1.5">
               <span
@@ -92,11 +83,11 @@ export default function AdminAccountsPage() {
                   a.status === "ACTIVE" ? "bg-success" : "bg-destructive",
                 )}
               />
-              <span className={cn("text-xs font-semibold", STATUS_STYLES[a.status])}>
+              <span className={cn("text-xs font-medium", STATUS_STYLES[a.status])}>
                 {a.status === "ACTIVE" ? "Active" : "Suspended"}
               </span>
             </div>
-            <span className="text-xs font-mono text-muted-foreground">{a.since}</span>
+            <span className="text-xs text-muted-foreground">{a.since}</span>
             <div className="flex items-center gap-1 justify-end">
               <button className="text-xs text-muted-foreground hover:text-foreground transition-colors px-2 py-1">
                 Edit
@@ -115,6 +106,6 @@ export default function AdminAccountsPage() {
           </div>
         ))}
       </div>
-    </DashShell>
+    </>
   );
 }
