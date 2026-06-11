@@ -17,7 +17,7 @@ export function Logo({ size = "md", className }: LogoProps) {
       <span
         className={cn(
           "font-serif leading-none tracking-[-0.01em]",
-          "overflow-hidden whitespace-nowrap transition-[max-width,opacity] duration-500 ease-in-out",
+          "overflow-hidden whitespace-nowrap transition-[max-width,opacity] duration-400 ease-in-out",
           "group-data-[state=collapsed]:max-w-0 group-data-[state=collapsed]:opacity-0",
           size === "sm" ? "text-[15px] max-w-16" : "text-[19px] max-w-24",
         )}
