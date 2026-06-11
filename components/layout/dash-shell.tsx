@@ -1,7 +1,7 @@
 "use client";
 
 import { SidebarProvider, SidebarInset, SidebarTrigger } from "@/components/ui/sidebar";
-import { DashSidebar } from "@/components/layout/dash-sidebar";
+import { DashSidebar } from "@/components/layout/sidebar/dash-sidebar";
 import { Logo } from "@/components/layout/logo";
 import Link from "next/link";
 import type { ReactNode } from "react";
@@ -12,7 +12,7 @@ interface DashShellProps {
 
 export function DashShell({ children }: DashShellProps) {
   return (
-    <SidebarProvider style={{ "--sidebar-width": "248px", "--sidebar-width-icon": "64px" } as React.CSSProperties}>
+    <SidebarProvider>
       <DashSidebar />
       <SidebarInset className="overflow-x-hidden">
         {/* Mobile top bar */}
